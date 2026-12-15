@@ -20,7 +20,7 @@ const (
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
 func ChunkCount(n int) int {
-	// AI (Gemini): prompt "help me with completing this assignment from starting to end"
+	// AI (Gemini): prompt Help me implement ChunkCount(n). It should return ceil(sqrt(n)), with a minimum of 4. Explain the logic simply and handle edge cases.
 	//   Used math.Ceil(math.Sqrt(...)) with a minimum threshold of 4.
 	if n <= 16 {
 		return 4
@@ -35,10 +35,27 @@ func ChunkCount(n int) int {
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
 func SplitChunks(nums []int, k int) [][]int {
-	// TODO
-	return nil
-}
+	// AI (Gemini): prompt Help me implement SplitChunks(nums, k). Preserve order, create exactly k balanced chunks, and put larger chunks first. Explain edge cases.
+	//   Used quotient and remainder (len(nums)/k and len(nums)%k) so larger chunks come first.
+	chunks := make([][]int, k)
+	base := len(nums) / k
+	rem := len(nums) % k
 
+	start := 0
+	for i := 0; i < k; i++ {
+		size := base
+		if i < rem {
+			size++
+		}
+		if size == 0 {
+			chunks[i] = []int{}
+		} else {
+			chunks[i] = nums[start : start+size]
+		}
+		start += size
+	}
+	return chunks
+}
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
 func MergeTwo(a, b []int) []int {
 	// TODO
