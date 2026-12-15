@@ -80,8 +80,13 @@ func MergeTwo(a, b []int) []int {
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
 func MergeAll(chunks [][]int) []int {
-	// TODO
-	return nil
+	// AI (Gemini): prompt Help me implement MergeAll using MergeTwo. Make sure empty chunks and empty input work correctly.
+	//   Iteratively merges each sorted chunk into an accumulator slice using MergeTwo.
+	result := []int{}
+	for _, chunk := range chunks {
+		result = MergeTwo(result, chunk)
+	}
+	return result
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
