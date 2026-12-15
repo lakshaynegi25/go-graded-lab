@@ -58,8 +58,24 @@ func SplitChunks(nums []int, k int) [][]int {
 }
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
 func MergeTwo(a, b []int) []int {
-	// TODO
-	return nil
+	// AI (Gemini): prompt Help me implement MergeTwo using two indexes to merge two sorted slices. Don't modify the original slices.
+	//   Two-pointer merge walking slices a and b into a newly allocated slice.
+	result := make([]int, 0, len(a)+len(b))
+	i, j := 0, 0
+
+	for i < len(a) && j < len(b) {
+		if a[i] <= b[j] {
+			result = append(result, a[i])
+			i++
+		} else {
+			result = append(result, b[j])
+			j++
+		}
+	}
+
+	result = append(result, a[i:]...)
+	result = append(result, b[j:]...)
+	return result
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
