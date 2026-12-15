@@ -1,5 +1,5 @@
 // Lakshay Negi 241ADB131
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
+// Resources used: Gemini (AI assistant) Link :  https://share.gemini.google/rsSQGDwc5qbX
 
 package main
 
