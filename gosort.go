@@ -5,6 +5,7 @@ package main
 
 import (
 	"math"
+	"sync"
 )
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
@@ -92,9 +93,18 @@ func MergeAll(chunks [][]int) []int {
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
 func SortChunks(chunks [][]int, sortFn func([]int)) {
-	// TODO
+	// AI (Gemini): prompt Help me implement SortChunks using goroutines and sync.WaitGroup. Every chunk must be sorted concurrently, and the function must wait for all goroutines.
+	//   Used sync.WaitGroup to spawn one goroutine per chunk and wait for all to complete.
+	var wg sync.WaitGroup
+	for _, chunk := range chunks {
+		wg.Add(1)
+		go func(c []int) {
+			defer wg.Done()
+			sortFn(c)
+		}(chunk)
+	}
+	wg.Wait()
 }
-
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
